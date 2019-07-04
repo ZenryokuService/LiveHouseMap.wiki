@@ -38,6 +38,26 @@ function ajaxGet() {
 　　xhr.send();
 }
 </pre>
+<PHP: Server program>
+<pre>
+&lt;?php
+/** エンコード */
+header("Content-Type: text/html; charset=UTF-8");
+ini_set('display_errors', "On");
+/** 日付の設定 */
+date_default_timezone_set('Asia/Tokyo');
+
+$req = $_POST['param'];
+$img = $_FILE['file'];
+
+if (isEmpty($req) {
+    $req = $_GET['param'];
+    $res = "レスポンス";
+}
+
+var_dump($req);
+?&gt;
+</pre>
 ## How to use
 1. [Sample of using Google Maps API](https://zenryokuservice.com/wp/2019/06/26/js-googlemaps-api-%E3%80%9C%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB%E3%83%BB%E3%83%87%E3%83%BC%E3%82%BF%E3%83%9E%E3%83%83%E3%83%97%E3%82%92%E4%BD%9C%E3%82%8D%E3%81%86%E3%80%9C/): 試しに使ってみました。今回のサンプル画面の作成時に記載した記事です。
 
